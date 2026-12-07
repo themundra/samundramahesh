@@ -41,9 +41,11 @@ export function ContactScanStrip() {
             key={channel.id}
             className={[
               "border-line",
-              index > 0 ? "border-t sm:border-t-0" : "",
               index >= 2 ? "border-t" : "",
               index % 2 === 1 ? "border-l" : "",
+              index === channels.length - 1 && channels.length % 2 === 1
+                ? "border-r"
+                : "",
             ]
               .filter(Boolean)
               .join(" ")}

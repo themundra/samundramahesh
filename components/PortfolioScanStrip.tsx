@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HorizontalScrollRail } from "@/components/HorizontalScrollRail";
 import type { PortfolioItem } from "@/lib/portfolio";
 
 type PortfolioScanStripProps = {
@@ -32,10 +33,11 @@ export function PortfolioScanStrip({
         .filter(Boolean)
         .join(" ")}
     >
-      <ul
+      <HorizontalScrollRail
+        enabled={snap}
         className={
           snap
-            ? "-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mb-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0"
+            ? "-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:mb-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0"
             : "grid md:grid-cols-3"
         }
       >
@@ -90,7 +92,7 @@ export function PortfolioScanStrip({
             </Link>
           </li>
         ))}
-      </ul>
+      </HorizontalScrollRail>
     </nav>
   );
 }

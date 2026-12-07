@@ -1,6 +1,7 @@
 import {
   compileMdxContent,
   listMdxSlugs,
+  portfolioFrontmatterSchema,
   readMdxFile,
   type PortfolioFrontmatter,
 } from "./mdx";
@@ -14,7 +15,7 @@ export function listPortfolio(): PortfolioItem[] {
     .map((slug) => {
       const file = readMdxFile("portfolio", slug);
       if (!file) return null;
-      return { slug, ...(file.data as PortfolioFrontmatter) };
+      return { slug, ...portfolioFrontmatterSchema.parse(file.data) };
     })
     .filter((item): item is PortfolioItem => item !== null)
     .sort((a, b) => Number(b.featured) - Number(a.featured));
@@ -27,7 +28,7 @@ export function getFeaturedPortfolio(): PortfolioItem[] {
 export async function getPortfolioBySlug(slug: string) {
   const file = readMdxFile("portfolio", slug);
   if (!file) return null;
-  const frontmatter = file.data as PortfolioFrontmatter;
+  const frontmatter = portfolioFrontmatterSchema.parse(file.data);
   const content = await compileMdxContent(file.content);
   return { slug, frontmatter, content };
 }

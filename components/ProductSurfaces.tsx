@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HorizontalScrollRail } from "@/components/HorizontalScrollRail";
 import { portfolioSurfaces } from "@/content/portfolio-surfaces";
 
 export type SurfaceItem = {
@@ -30,7 +31,10 @@ export function ProductSurfaces({ preset, gridCount = 3 }: Props) {
 
   return (
     <div className="not-prose my-5 w-full max-w-none space-y-6">
-      <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0">
+      <HorizontalScrollRail
+        hideIndicatorFrom="sm"
+        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0"
+      >
         {grid.map((item) => (
           <li
             key={item.src}
@@ -50,7 +54,7 @@ export function ProductSurfaces({ preset, gridCount = 3 }: Props) {
             </p>
           </li>
         ))}
-      </ul>
+      </HorizontalScrollRail>
 
       {list.length > 0 ? (
         <ul className="divide-y divide-line border-y border-line">

@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { CopyButton } from "@/components/CopyButton";
+import { PrintCvButton } from "@/components/PrintCvButton";
 import { TextLink } from "@/components/TextLink";
+import { createMetadata } from "@/lib/seo";
 import { cv, cvPage } from "@/content/cv";
 
-export const metadata: Metadata = {
+export const metadata = createMetadata({
   title: "CV",
-  description:
-    "Curriculum vitae for Mahesh Dangal (Samundra Mahesh) — Flutter, UI/UX, experience, education, and projects.",
-};
+  description: `Curriculum vitae for ${cv.legalName} (${cv.displayName}) — Flutter, UI/UX, experience, education, and projects.`,
+  path: "/cv",
+});
 
 export default function CvPage() {
   return (
@@ -29,17 +31,20 @@ export default function CvPage() {
         </p>
         <div className="mt-6 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
           <Button href="#cv-body">Read CV</Button>
+          <PrintCvButton />
           <Button href={cv.downloadHref} variant="secondary">
             {cv.downloadLabel} →
           </Button>
           <TextLink href="/contact">Contact →</TextLink>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5">
-          <li>
+        <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5">
+          <li className="inline-flex items-center gap-2">
             <TextLink href={cv.phoneHref}>{cv.phone}</TextLink>
+            <CopyButton value={cv.phone} className="print:hidden" />
           </li>
-          <li>
+          <li className="inline-flex items-center gap-2">
             <TextLink href={`mailto:${cv.email}`}>{cv.email}</TextLink>
+            <CopyButton value={cv.email} className="print:hidden" />
           </li>
           {cv.links
             .filter((l) => l.label !== "Email" && l.label !== "Portfolio")
@@ -54,13 +59,13 @@ export default function CvPage() {
       </header>
 
       <div id="cv-body" className="container-site space-y-0">
-        <CvBlock title="Summary">
+        <CvBlock id="summary" title="Summary">
           <p className="max-w-2xl text-base leading-relaxed text-muted">
             {cv.summary}
           </p>
         </CvBlock>
 
-        <CvBlock title="Skills">
+        <CvBlock id="skills" title="Skills">
           <ul className="divide-y divide-line border-y border-line">
             {cv.skills.map((group) => (
               <li
@@ -78,7 +83,7 @@ export default function CvPage() {
           </ul>
         </CvBlock>
 
-        <CvBlock title="Experience">
+          <CvBlock id="experience" title="Experience">
           <ul className="space-y-8">
             {cv.experience.map((job) => (
               <li key={`${job.company}-${job.period}`}>
@@ -110,7 +115,7 @@ export default function CvPage() {
           </ul>
         </CvBlock>
 
-        <CvBlock title="Education">
+          <CvBlock id="education" title="Education">
           <h3 className="font-display text-xl tracking-tight text-fg">
             {cv.education.degree}
           </h3>
@@ -134,7 +139,7 @@ export default function CvPage() {
           </ul>
         </CvBlock>
 
-        <CvBlock title="Selected projects">
+          <CvBlock id="projects" title="Selected projects">
           <ul className="divide-y divide-line border-y border-line">
             {cv.projects.map((project) => (
               <li key={project.title} className="py-8">
@@ -184,17 +189,21 @@ export default function CvPage() {
 }
 
 function CvBlock({
+  id,
   title,
   children,
 }: {
+  id: string;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <section className="section-divider py-8 md:py-16">
+    <section id={id} className="section-divider scroll-mt-24 py-8 md:py-16">
       <div className="grid gap-5 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-8">
-        <h2 className="font-display text-xl tracking-tight text-fg md:text-2xl">
-          {title}
+        <h2 className="font-display text-xl tracking-tight text-fg md:sticky md:top-24 md:self-start md:text-2xl">
+          <a href={`#${id}`} className="transition hover:text-accent">
+            {title}
+          </a>
         </h2>
         <div>{children}</div>
       </div>

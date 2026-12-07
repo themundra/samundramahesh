@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactScanStrip } from "@/components/ContactScanStrip";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
+import { createMetadata } from "@/lib/seo";
 import { site, contactPage } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = createMetadata({
   title: "Contact",
-  description:
-    "Get in touch with Samundra Mahesh — email, WhatsApp, Instagram, TikTok, YouTube (@the.mundra).",
-};
+  description: `Get in touch with ${site.name} — email, WhatsApp, Instagram, TikTok, YouTube (${site.handle}).`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -28,14 +29,14 @@ export default function ContactPage() {
           <h2 className="font-display text-xl tracking-tight text-fg md:text-2xl">
             Curriculum vitae
           </h2>
-          <div>
+          <div className="border-t border-line pt-5 md:border-t-0 md:border-l md:border-line md:pt-0 md:pl-8">
             <p className="max-w-xl text-base leading-relaxed text-muted">
               Full roles, skills, education, and selected projects — readable
               in the browser, printable as PDF, or downloadable as markdown.
             </p>
             <div className="mt-6 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <Button href={site.cvHref}>View CV</Button>
-              <TextLink href="/downloads/Mahesh_Dangal_CV_2026.md">
+              <TextLink href={site.cvDownloadHref}>
                 Download markdown →
               </TextLink>
             </div>
@@ -57,7 +58,7 @@ export default function ContactPage() {
               Social handle · {site.handle}
             </p>
           </div>
-          <div>
+          <div className="border-t border-line pt-8 md:border-t-0 md:border-l md:border-line md:pt-0 md:pl-8">
             <h2 className="font-display text-xl tracking-tight text-fg md:text-2xl">
               Send a message
             </h2>
@@ -65,7 +66,9 @@ export default function ContactPage() {
               Prefer a structured brief? Use the form — name, email, and what
               you need.
             </p>
-            <ContactForm />
+            <Suspense fallback={null}>
+              <ContactForm />
+            </Suspense>
           </div>
         </div>
       </section>

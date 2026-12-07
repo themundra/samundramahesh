@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 export type CvLink = {
   label: string;
   href: string;
@@ -23,13 +25,17 @@ export type CvSkillGroup = {
   items: string;
 };
 
+const legalName = "Mahesh Dangal";
+const socialHref = (id: (typeof site.socials)[number]["id"]) =>
+  site.socials.find((s) => s.id === id)!.href;
+
 export const cv = {
-  legalName: "Mahesh Dangal",
-  displayName: "Samundra Mahesh",
+  legalName,
+  displayName: site.displayName,
   phone: "+977 9843897396",
   phoneHref: "tel:+9779843897396",
-  email: "mahesamun@gmail.com",
-  location: "Kathmandu, Nepal",
+  email: site.email,
+  location: site.location,
   summary:
     "Flutter developer and UI/UX designer skilled in building smooth, cross-platform apps with a clean code approach. Passionate about crafting intuitive user experiences and exploring creative content and design strategies.",
   links: [
@@ -39,16 +45,16 @@ export const cv = {
     },
     {
       label: "Email",
-      href: "mailto:mahesamun@gmail.com",
+      href: `mailto:${site.email}`,
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/themundra/",
+      href: socialHref("linkedin"),
       external: true,
     },
     {
       label: "GitHub",
-      href: "https://github.com/themundra",
+      href: socialHref("github"),
       external: true,
     },
   ] as CvLink[],
@@ -200,13 +206,13 @@ export const cv = {
     },
   ] as CvProject[],
   /** Optional static file under public/ for direct download */
-  downloadHref: "/downloads/Mahesh_Dangal_CV_2026.md",
+  downloadHref: site.cvDownloadHref,
   downloadLabel: "Download markdown",
 } as const;
 
 export const cvPage = {
   eyebrow: "Curriculum vitae",
-  headline: "Mahesh Dangal",
+  headline: legalName,
   support:
     "Flutter, UI/UX, and operations — roles, skills, education, and selected projects. Print or save as PDF from your browser if you need a file.",
 } as const;

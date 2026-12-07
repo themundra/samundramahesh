@@ -17,7 +17,9 @@ export function BlogRow({
     >
       {/* Desktop: date column first. Mobile: title-first via order. */}
       <div className="order-2 md:order-1">
-        <p className="font-mono-meta text-xs text-muted">{post.date}</p>
+        <p className="font-mono-meta text-xs text-muted">
+          {post.date} · {post.readingTime} min read
+        </p>
         {post.tags.length > 0 ? (
           <TopicTags tags={post.tags} className="mt-2 md:mt-3" />
         ) : null}

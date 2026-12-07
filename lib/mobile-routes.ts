@@ -1,20 +1,11 @@
 /** Mobile app-shell route helpers — tab roots vs nested (push) screens. */
+import { primaryNav, site } from "@/content/site";
 
-const TAB_ROOTS = new Set([
-  "/",
-  "/portfolio",
-  "/services",
-  "/blog",
-  "/contact",
-]);
+const TAB_ROOTS = new Set<string>(primaryNav.map((item) => item.href));
 
-const TAB_TITLES: Record<string, string> = {
-  "/": "Home",
-  "/portfolio": "Portfolio",
-  "/services": "Services",
-  "/blog": "Blog",
-  "/contact": "Contact",
-};
+const TAB_TITLES: Record<string, string> = Object.fromEntries(
+  primaryNav.map((item) => [item.href, item.label]),
+);
 
 export function isNestedMobileRoute(pathname: string): boolean {
   if (pathname === "/cv" || pathname.startsWith("/cv/")) return true;
@@ -37,7 +28,7 @@ export function getMobileScreenTitle(pathname: string): string {
   if (pathname.startsWith("/portfolio/")) return "Case study";
   if (pathname.startsWith("/services/")) return "Service";
   if (pathname.startsWith("/blog/")) return "Article";
-  return "Samundra";
+  return site.mobileFallbackTitle;
 }
 
 export function getMobileBackHref(pathname: string): string {

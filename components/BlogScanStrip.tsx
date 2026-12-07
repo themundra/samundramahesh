@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HorizontalScrollRail } from "@/components/HorizontalScrollRail";
 import type { BlogPost } from "@/lib/blog";
 
 type BlogScanStripProps = {
@@ -25,10 +26,11 @@ export function BlogScanStrip({
         .filter(Boolean)
         .join(" ")}
     >
-      <ul
+      <HorizontalScrollRail
+        enabled={snap}
         className={
           snap
-            ? `-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid ${cols} md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0`
+            ? `-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:grid ${cols} md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0`
             : `grid ${cols}`
         }
       >
@@ -68,7 +70,7 @@ export function BlogScanStrip({
             </Link>
           </li>
         ))}
-      </ul>
+      </HorizontalScrollRail>
     </nav>
   );
 }

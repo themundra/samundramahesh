@@ -28,11 +28,13 @@ Product brief: [`initial_plan.md`](../../initial_plan.md). Locked decisions live
 - `/portfolio` — all projects
 - `/portfolio/[slug]` — MDX case study
 - `/services` — Flutter / UI-UX / Drone Hospital
+- `/services/[slug]` — individual service detail pages
 - `/blog` — MDX index
 - `/blog/[slug]` — MDX article
 - `/contact` — form + email/socials/location
+- `/cv` — curriculum vitae
 - `/api/contact` — Resend handler
-- `/sitemap.xml`, `/robots.txt` — SEO
+- `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` — SEO & PWA
 
 ### Seed projects (exact slugs)
 
@@ -51,7 +53,7 @@ Product brief: [`initial_plan.md`](../../initial_plan.md). Locked decisions live
 - Role line: Flutter Developer & UI/UX Designer
 - Email: `mahesamun@gmail.com`
 - Location: Kathmandu, Nepal (unless live site specifies otherwise at migrate time — then update `content/site.ts` only)
-- Env: `RESEND_API_KEY`, `CONTACT_TO_EMAIL=mahesamun@gmail.com`, `NEXT_PUBLIC_SITE_URL`
+- Env: `RESEND_API_KEY`, `CONTACT_TO_EMAIL=mahesamun@gmail.com`, `CONTACT_FROM_EMAIL` (optional), `NEXT_PUBLIC_SITE_URL`
 
 ---
 

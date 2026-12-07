@@ -4,29 +4,37 @@ import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import type { ReactElement } from "react";
+import { z } from "zod";
 import { ProductSurfaces } from "@/components/ProductSurfaces";
+import { MdxPre, MdxTable } from "@/components/MdxScrollBlock";
 
 const mdxComponents = {
   ProductSurfaces,
+  table: MdxTable,
+  pre: MdxPre,
 };
 
-export type PortfolioFrontmatter = {
-  title: string;
-  summary: string;
-  role: string;
-  stack: string[];
-  status: string;
-  links: { label: string; href: string }[];
-  cover: string;
-  featured: boolean;
-};
+export const portfolioFrontmatterSchema = z.object({
+  title: z.string(),
+  summary: z.string(),
+  role: z.string(),
+  stack: z.array(z.string()),
+  status: z.string(),
+  links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  cover: z.string(),
+  featured: z.boolean().default(false),
+});
 
-export type BlogFrontmatter = {
-  title: string;
-  date: string;
-  summary: string;
-  tags: string[];
-};
+export type PortfolioFrontmatter = z.infer<typeof portfolioFrontmatterSchema>;
+
+export const blogFrontmatterSchema = z.object({
+  title: z.string(),
+  date: z.string(),
+  summary: z.string(),
+  tags: z.array(z.string()).default([]),
+});
+
+export type BlogFrontmatter = z.infer<typeof blogFrontmatterSchema>;
 
 const contentRoot = path.join(process.cwd(), "content");
 

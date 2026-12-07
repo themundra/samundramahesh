@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -17,11 +17,9 @@ type RevealProps = {
 export function Reveal({ children, className = "" }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const scrollRootRef = useRef<Element | null>(null);
-  const [rootReady, setRootReady] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     scrollRootRef.current = document.getElementById("main");
-    setRootReady(true);
   }, []);
 
   if (reduceMotion) {
@@ -30,7 +28,6 @@ export function Reveal({ children, className = "" }: RevealProps) {
 
   return (
     <motion.div
-      key={rootReady ? "main-root" : "pending-root"}
       className={className}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}

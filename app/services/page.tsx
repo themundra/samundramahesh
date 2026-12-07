@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { ServiceBlock } from "@/components/ServiceBlock";
 import { ServiceScanStrip } from "@/components/ServiceScanStrip";
 import { Button } from "@/components/Button";
+import { createMetadata } from "@/lib/seo";
 import { services, servicesPage } from "@/content/services";
+import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = createMetadata({
   title: "Services",
-  description:
-    "Website and app design, social media management, business content, and Drone Hospital workshop services by Samundra Mahesh.",
-};
+  description: `Website and app design, social media management, business content, and Drone Hospital workshop services by ${site.name}.`,
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

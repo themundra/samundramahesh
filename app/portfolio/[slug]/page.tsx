@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
 import { TopicTags } from "@/components/TopicTags";
 import { getPortfolioBySlug, listPortfolio } from "@/lib/portfolio";
+import { createMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,11 +18,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getPortfolioBySlug(slug);
-  if (!project) return { title: "Project" };
-  return {
+  if (!project) return createMetadata({ title: "Project", path: `/portfolio/${slug}` });
+  return createMetadata({
     title: project.frontmatter.title,
     description: project.frontmatter.summary,
-  };
+    path: `/portfolio/${slug}`,
+  });
 }
 
 export default async function PortfolioCaseStudyPage({ params }: Props) {
@@ -37,7 +39,14 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
     (l) => !/download|apk/i.test(l.label),
   );
   const primaryCta = downloads[0] ?? external[0];
-  const others = listPortfolio().filter((p) => p.slug !== slug);
+  const allProjects = listPortfolio();
+  const currentIdx = allProjects.findIndex((p) => p.slug === slug);
+  const prevProject = currentIdx > 0 ? allProjects[currentIdx - 1] : null;
+  const nextProject =
+    currentIdx >= 0 && currentIdx < allProjects.length - 1
+      ? allProjects[currentIdx + 1]
+      : null;
+  const others = allProjects.filter((p) => p.slug !== slug);
 
   return (
     <article className="pb-10 md:pb-8">
@@ -58,7 +67,9 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
           {primaryCta ? (
             <Button href={primaryCta.href}>{primaryCta.label}</Button>
           ) : (
-            <Button href="/contact">Discuss a similar build</Button>
+            <Button href="/contact?topic=similar-project">
+              Discuss a similar build
+            </Button>
           )}
           <TextLink href="/portfolio" className="hidden md:inline">
             All projects
@@ -164,9 +175,47 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
           Share a short brief — product goals, platform, and constraints.
         </p>
         <div className="mt-6">
-          <Button href="/contact">Get in touch</Button>
+          <Button href="/contact?topic=similar-project">Get in touch</Button>
         </div>
       </section>
+
+      {prevProject || nextProject ? (
+        <nav
+          aria-label="Case study navigation"
+          className="container-site section-divider grid gap-6 py-8 sm:grid-cols-2 md:py-12"
+        >
+          <div>
+            {prevProject ? (
+              <Link
+                href={`/portfolio/${prevProject.slug}`}
+                className="group block"
+              >
+                <span className="font-mono-meta text-xs uppercase tracking-[0.14em] text-muted">
+                  ← Previous project
+                </span>
+                <span className="font-display mt-1 block text-lg text-fg transition group-hover:text-accent">
+                  {prevProject.title}
+                </span>
+              </Link>
+            ) : null}
+          </div>
+          <div className="sm:text-right">
+            {nextProject ? (
+              <Link
+                href={`/portfolio/${nextProject.slug}`}
+                className="group block"
+              >
+                <span className="font-mono-meta text-xs uppercase tracking-[0.14em] text-muted">
+                  Next project →
+                </span>
+                <span className="font-display mt-1 block text-lg text-fg transition group-hover:text-accent">
+                  {nextProject.title}
+                </span>
+              </Link>
+            ) : null}
+          </div>
+        </nav>
+      ) : null}
 
       <section className="container-site section-divider py-8 md:py-16">
         <h2 className="font-display text-lg tracking-tight text-fg md:text-xl">

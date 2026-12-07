@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/Section";
-import { WorkRow } from "@/components/WorkRow";
+import { PortfolioFilterList } from "@/components/PortfolioFilterList";
 import { PortfolioScanStrip } from "@/components/PortfolioScanStrip";
 import { Button } from "@/components/Button";
 import { listPortfolio } from "@/lib/portfolio";
+import { createMetadata } from "@/lib/seo";
 import { portfolioPage } from "@/content/portfolio";
+import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = createMetadata({
   title: "Portfolio",
-  description:
-    "Selected products and case studies by Samundra Mahesh — Trackify, Falano College, Courier Direct.",
-};
+  description: `Selected products and case studies by ${site.name} — Trackify, Falano College, Courier Direct.`,
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   const projects = listPortfolio();
@@ -28,11 +29,7 @@ export default function PortfolioPage() {
       </div>
 
       <section aria-label="Project summaries" className="pb-6 md:pb-12">
-        <div className="container-site border-b border-line">
-          {projects.map((project) => (
-            <WorkRow key={project.slug} project={project} />
-          ))}
-        </div>
+        <PortfolioFilterList projects={projects} />
       </section>
 
       <Section

@@ -2,7 +2,8 @@ import { site } from "./site";
 
 export const home = {
   hero: {
-    brand: site.name,
+    brand: site.brandName,
+    professionalIdentity: `Professional: ${site.name} · ${site.handle}`,
     headline: "Websites, apps, and creative systems with calm precision.",
     support:
       "I design and build digital products, help brands with social and business content, and run Drone Hospital Nepal as a workshop venture.",

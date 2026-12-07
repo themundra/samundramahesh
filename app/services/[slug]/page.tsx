@@ -9,6 +9,7 @@ import {
   listServiceSlugs,
   listServices,
 } from "@/lib/services";
+import { createMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,11 +20,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
-  if (!service) return { title: "Service" };
-  return {
+  if (!service) return createMetadata({ title: "Service", path: `/services/${slug}` });
+  return createMetadata({
     title: service.title,
     description: service.teaser,
-  };
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -49,7 +51,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           {service.teaser}
         </p>
         <div className="mt-6 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-          <Button href="/contact">Discuss this</Button>
+          <Button href={`/contact?topic=${service.id}`}>Discuss this</Button>
           <TextLink href="/services" className="hidden md:inline">
             All services
           </TextLink>

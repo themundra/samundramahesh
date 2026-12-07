@@ -19,17 +19,7 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 90% 55% at 50% 35%, rgba(94,200,232,0.14), transparent 58%), radial-gradient(ellipse 50% 40% at 20% 85%, rgba(14,21,34,0.9), transparent 60%), linear-gradient(160deg, #070B12 0%, #0E1522 45%, #070B12 100%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-[12%] mx-auto h-[55%] w-[90%] opacity-25 md:-right-[10%] md:left-auto md:top-[15%] md:mx-0 md:h-[70%] md:w-[55%] md:opacity-30"
-            style={{
-              background:
-                "linear-gradient(135deg, transparent 40%, rgba(94,200,232,0.08) 50%, transparent 60%), repeating-linear-gradient(90deg, transparent, transparent 24px, rgba(232,238,247,0.03) 24px, rgba(232,238,247,0.03) 25px)",
-              maskImage:
-                "radial-gradient(ellipse at center, black 20%, transparent 70%)",
+                "radial-gradient(ellipse 85% 55% at 50% 30%, rgba(29,78,120,0.055), transparent 62%), linear-gradient(165deg, var(--bg) 0%, var(--bg-elevated) 55%, var(--bg) 100%)",
             }}
           />
 
@@ -39,6 +29,9 @@ export default function HomePage() {
             </p>
             <p className="font-display mt-4 text-4xl leading-none tracking-tight text-fg sm:text-6xl md:mt-5 md:text-7xl lg:text-8xl">
               {hero.brand}
+            </p>
+            <p className="font-mono-meta mt-3 text-xs tracking-[0.14em] text-muted md:mt-4">
+              {hero.professionalIdentity}
             </p>
             <h1 className="mt-5 max-w-xl text-lg font-normal leading-snug text-fg/90 md:mt-6 md:text-2xl">
               {hero.headline}

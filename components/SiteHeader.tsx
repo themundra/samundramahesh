@@ -3,15 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { site } from "@/content/site";
-
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-] as const;
+import { primaryNav, site } from "@/content/site";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -55,7 +47,7 @@ export function SiteHeader() {
       <div className="container-site relative flex items-center justify-between gap-6 py-5">
         <Link href="/" className="group flex shrink-0 flex-col justify-center gap-1">
           <span className="font-display text-xl leading-none tracking-tight text-fg transition group-hover:text-accent">
-            {site.name}
+            {site.brandName}
           </span>
           <span className="font-mono-meta text-xs leading-none tracking-[0.14em] text-muted transition group-hover:text-fg/80">
             {site.handle}
@@ -66,7 +58,7 @@ export function SiteHeader() {
           aria-label="Primary"
           className="flex items-center gap-8 lg:gap-10"
         >
-          {NAV.map((item) => (
+          {primaryNav.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}

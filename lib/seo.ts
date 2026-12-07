@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-const siteUrl =
+export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
   "http://localhost:3000";
 
@@ -18,9 +18,7 @@ export function createMetadata({
   description?: string;
   path?: string;
 }): Metadata {
-  const desc =
-    description ??
-    "Website & app design, creative services, and founder of Drone Hospital Nepal.";
+  const desc = description ?? site.description;
   const url = absoluteUrl(path);
 
   return {
@@ -32,14 +30,14 @@ export function createMetadata({
       description: desc,
       url,
       siteName: site.name,
-      images: [{ url: "/og/default.png", width: 1200, height: 630 }],
+      images: [{ url: site.ogImage, width: 1200, height: 630 }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: title ? `${title} · ${site.name}` : site.name,
       description: desc,
-      images: ["/og/default.png"],
+      images: [site.ogImage],
     },
   };
 }

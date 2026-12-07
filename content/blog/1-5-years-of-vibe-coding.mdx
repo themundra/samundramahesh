@@ -1,0 +1,257 @@
+---
+title: "1.5 Years of Vibe Coding: A 4-Stage Engineering Blueprint"
+date: "2026-12-07"
+summary: "How I stopped generating 15,000-line spaghetti repos and started shipping production systems with an Architect + AI Intern workflow."
+tags:
+  - AI Engineering
+  - Architecture
+  - Process
+---
+
+Most "vibe coding" projects fail for the same reason: they start with a magic prompt.
+
+You type *"Build me a full-stack app"*, watch an agent scaffold dozens of files in seconds, and feel unstoppable for 48 hours. By Week 2, you are staring at 15,000 lines of tangled spaghetti code, exhausted token limits, silent authentication bugs, and a codebase where fixing one button breaks three unrelated screens.
+
+After 1.5 years of building real products with AI coding agents, the pattern is unmistakable: **vibe coding amplifies engineering.** If you bring zero architecture, AI scales your chaos at 10x speed. If you bring structure, a single builder operates like an entire engineering team.
+
+The mental model that changed everything for me is **You (Architect) + AI (Intern)**. You own system boundaries, data contracts, and review gates. The agent owns fast execution inside those guardrails.
+
+| Responsibility | You (The Architect) | AI (The Intern) |
+| :--- | :--- | :--- |
+| **System Design** | Defines roles, trust boundaries, and data flow | Proposes trade-offs and asks clarifying questions |
+| **Contracts** | Freezes `docs/srs.md` and database schemas | Reads the contract before writing a single line |
+| **Execution** | Breaks work into Phases, Batches, and Prompts | Writes types, UI shells, services, and tests fast |
+| **Quality Gate** | Reviews diffs, runs audits, approves merges | Runs checklists, updates docs, surfaces edge cases |
+
+Here is the exact 4-stage blueprint I use to ship production systems without drowning in generated code.
+
+---
+
+## Stage 01: The Foundation (Before You Open Your IDE)
+
+Never open a coding chat until your trust boundaries, requirements, and folder structure are locked down. Every ambiguity you leave unresolved on Day 1 becomes a hallucinated assumption by Day 5.
+
+### 1. Keep Data Flow & Trust Boundaries Explicit
+
+Every full-stack app has three distinct zones. When you prompt an AI without naming these zones, it routinely puts database queries inside React components, leaks secret keys to the client bundle, or skips server-side authorization checks:
+
+- **Frontend / Browser (The Dining Room — Public):** Renders screens and captures user clicks. Anyone can open DevTools and inspect every line of code, network request, and environment variable prefixed with `NEXT_PUBLIC_`. Never store secret keys or trust client-side role checks here.
+- **Backend / Server (The Kitchen — Protected):** The brain of the app. Verifies session tokens, enforces permissions, holds private API keys, and executes business logic.
+- **Database / Storage (The Vault — Locked):** Stores users, records, and uploaded files behind Row-Level Security (RLS) or strict server-only access rules.
+
+When prompting, explicitly state *where* logic lives: *"Put the form validation in the client component, but run the role check and database write inside a server route."* That single sentence prevents leaked secrets, broken auth loops, and exposed endpoints.
+
+### 2. Co-Write a Strict SRS (`docs/srs.md`)
+
+You would never hand bricks to builders without a floor plan. Without a Software Requirements Specification (SRS), an AI agent guesses room sizes and moves walls every time you start a new chat.
+
+Every `docs/srs.md` must lock down four pillars:
+
+1. **User Roles & Permissions:** Exactly who can view, create, edit, or delete each resource.
+2. **Core Features & User Flows:** Step-by-step screens from onboarding and login to the primary user action.
+3. **Database Tables & Fields:** Exact table names, column types, foreign keys, and constraints.
+4. **Edge Cases & Limits:** File size caps, error states, and rate limits.
+
+Instead of writing the SRS alone, make the AI interview you first, then freeze the contract inside `docs/srs.md`:
+
+```markdown
+You are my Principal Systems Architect. I want to build [describe your app idea in 3-5 sentences].
+
+Do NOT write any code yet. Interview me with concise multiple-choice and short-answer questions until we have locked down:
+1. User roles and permissions
+2. Core user flows (screen by screen)
+3. Database tables, fields, and relationships
+4. Non-negotiable limits, security rules, and edge cases
+
+Once every ambiguity is resolved, output a clean, strict `docs/srs.md` that will serve as our single source of truth.
+```
+
+Once frozen, `docs/srs.md` stays short, scannable, and unambiguous:
+
+```markdown
+## 1. User Roles
+- Student (read/submit) | Admin (approve)
+
+## 2. Database Schema
+- users(id, email, role)
+- projects(id, owner_id, status)
+
+## 3. Non-Negotiable Rules
+- Max 5MB PDF upload; rate-limit 10 req/min
+```
+
+Every future chat reads the exact same contract—eliminating contradictory table names and hallucinated features.
+
+### 3. Specify Edge Cases, Not Just the Happy Path
+
+Left to itself, an AI builds for the **Happy Path**: valid email, fast Wi-Fi, clean 1MB profile photo, user clicks "Pay Now" exactly once. Production is where **What-If Scenarios** happen:
+
+- **Double-click on slow 4G:** A user taps "Submit" five times before the response returns. Without disabled button states and idempotency keys, you create five duplicate orders.
+- **Bad input:** Someone uploads a 50MB `.mov` file instead of a `.jpg`. Without both client-side checks and server-side MIME/size enforcement, your storage bucket or API route chokes.
+- **Mid-action drop-off:** The internet disconnects halfway through payment or file upload. Without explicit pending/failed states, the user is stuck in limbo.
+
+Write these failure modes directly into `docs/srs.md` so the agent designs defensive states up front rather than bolting them on after a bug report.
+
+### 4. Organize Your Day-One Folder Architecture
+
+Give every file a predictable home on Day 1 so code never dumps into one giant `App.tsx` or `utils.ts`. A clean directory map lets an agent locate and edit the right file immediately without scanning your entire repository:
+
+```text
+src/
+├── components/   # Reusable UI blocks (Button, Modal, Input)
+├── features/     # Full page screens & feature-specific UI
+├── services/     # API clients, DB queries & external integrations
+└── types/        # Shared TypeScript models & interfaces
+docs/
+├── srs.md
+└── design-system.md
+```
+
+The golden rule: **UI files in `components/` and `features/` never talk directly to the database.** They call typed functions in `services/`.
+
+### 5. Recommended Stack
+
+You can apply this workflow to any language or framework, but this stack gives AI agents the highest signal-to-noise ratio—strict static types, strong conventions, and instant cloud previews:
+
+| Layer | Language / Tool | What It Does | Where to Use |
+| :--- | :--- | :--- | :--- |
+| **Frontend & Core** | Next.js + TypeScript | Full-stack routing & strict type safety | Pages, API routes & data models |
+| **UI & Styling** | Tailwind + shadcn/ui | Utility styling & accessible components | Design tokens, buttons & modals |
+| **Backend & DB** | Supabase / Firebase | Managed database, auth & file storage | User login, CRUD & security rules |
+| **AI & Context** | Cursor / Antigravity + Graphify | Agentic coding & dependency mapping | Phased builds, rules & code audits |
+| **Hosting & CI** | GitHub + Vercel | Version control & instant cloud builds | Live preview URLs & production |
+
+---
+
+## Stage 02: Build Strategy (100% UI Before Wiring Data)
+
+The fastest way to burn a week with an AI agent is to wire authentication, database schemas, and API calls while the UI is still changing. Fixing a layout or navigation mistake costs **10x less** before backend integration.
+
+Follow a strict visual-first build order:
+
+1. **Lock Design Tokens First:** Define your typography, color palette, spacing scale, and surface tokens once in a global theme file (`globals.css` or `design-system.md`). Every screen built afterward inherits the same visual discipline.
+2. **Build the Full UI Shell with Mock JSON:** Build your complete user journey—for example, `Onboarding → Signup & Login → Home Dashboard`—using hardcoded local JSON and real route navigation.
+3. **Validate the End-to-End Dummy Flow:** Click through every screen on desktop and mobile. Fix loading skeletons, empty states, overflow bugs, and copy *before* touching a database.
+4. **Wire Real DB & API Logic:** Once every dummy screen clicks through cleanly, swap the mock service functions in `src/services/` for real Supabase/Firebase queries, auth guards, and API routes.
+
+Because the UI contract and TypeScript types are already locked, wiring the backend becomes mechanical instead of chaotic.
+
+---
+
+## Stage 03: Agent Discipline (Context & Decision Control)
+
+Most AI codebases degrade around Week 2 not because the model got worse, but because the **context** rotted. Stage 03 keeps your agent as accurate on Day 30 as it was on Day 1.
+
+### 1. Treat `docs/` as Long-Term Memory
+
+Chat history vanishes the moment you close a thread. Storing your architecture, schemas, and key decisions in `docs/` gives every fresh chat instant project recall with zero repeated explanations:
+
+```text
+docs/
+├── srs.md           # Product requirements & edge cases
+├── architecture.md  # Stack, folder map & DB relationships
+├── decisions.md     # Why key technical choices were made
+└── changelog.md     # What shipped & what changed recently
+```
+
+Instead of re-explaining your app in every new session, you simply point the agent to `docs/` and it reads the exact blueprint in seconds.
+
+### 2. Separate Always-On Rules from On-Demand Skills
+
+- **Global Rules** run on every single turn (coding style, TypeScript strictness, folder boundaries). Keep them short so they don't bloat every prompt.
+- **Agent Skills (`SKILL.md`)** load only when triggered—saving tokens while enforcing repeatable, multi-step Standard Operating Procedures (SOPs).
+
+For example:
+- `.agents/skills/feature-audit/SKILL.md` defines a step-by-step pre-merge checklist, edge-case checks, and output format.
+- `.agents/skills/doc-updater/SKILL.md` forces the agent to sync `docs/architecture.md` after every structural edit without you ever reminding it.
+
+This portfolio site uses the exact same pattern in `.agents/skills/`—housing `graphify` for codebase queries and `blog-creator` for publishing MDX posts. The result is senior-level consistency every single time.
+
+### 3. Map Dependencies with Graphify
+
+Once a repository grows past ~30 files, neither you nor an AI agent can reliably track every caller in working memory. **Graphify** turns your folders, imports, and functions into a queryable knowledge graph (`graphify-out/graph.json`).
+
+Before modifying a shared core function—say `authService.ts → verifyUser()`—query its graph neighborhood first. You immediately see every dependent node:
+
+- `LoginPage.tsx` (UI Screen)
+- `Checkout.tsx` (UI Screen)
+- `sessionStore.ts` (State Hook)
+- `users_table` (Database Schema)
+
+Inspecting callers before editing prevents ripple-effect bugs where fixing one screen silently breaks checkout.
+
+### 4. Kill Long Chats Early & Use Meta-Prompting
+
+Long chat threads force the agent to re-read thousands of stale messages on every turn—making responses slower, less accurate, and more expensive.
+
+- **Rule:** `1 Batch = 1 Fresh Chat Session.`
+- **Meta-Prompting:** Save reusable prompt templates and let a fresh chat draft the detailed build prompt from your docs before executing:
+
+```markdown
+Read `docs/srs.md` and `docs/architecture.md`.
+Write a detailed, step-by-step build prompt for implementing Phase 2 (API & DB wiring) of the auth feature, referencing exact file paths in `src/`. Do not edit code yet.
+```
+
+You review the generated prompt, tweak any edge case, and run it in a clean context window.
+
+### 5. Enforce the Pre-Feature Gate
+
+Before every major feature or refactor, run a two-step gate:
+
+1. **Audit & Clarify First:** Instruct the agent to inspect existing code and ask clarifying MCQs before touching a single file.
+2. **Generate Per-Feature Implementation Docs:** Store a dedicated plan inside `docs/implementation/<feature>/`:
+
+```text
+docs/
+└── implementation/
+    └── auth/
+        ├── README.md                    # Feature scope & overview
+        ├── phase1.md                    # UI & Types
+        ├── phase2.md                    # API & DB wiring
+        └── implementation_checklist.md  # Live progress tracking
+```
+
+Markdown files (`.md`) are lightweight, human-readable, and parsed by AI agents using minimal tokens.
+
+---
+
+## Stage 04: Execution & Shipping
+
+When it is time to write code, never ask for an entire feature in one shot. Execute in **Phases → Batches → Prompts** so every diff stays small enough to review in under two minutes.
+
+### 1. Track Progress with Live Checklists
+
+Save an implementation plan in `docs/plans/<feature>-implementation.md` with scope, effort, exact target files, and Markdown checkboxes:
+
+```markdown
+## Scope & Effort: Medium (3 files)
+- [x] Prompt 1: src/types/auth.ts
+- [x] Prompt 2: src/services/authService.ts
+- [ ] Prompt 3: src/features/LoginPage.tsx
+Next: Wire error states & redirect
+```
+
+When you close a chat after Batch 1, the next fresh session reads the checklist and resumes from Prompt 3 immediately—zero repeated context, zero guesswork.
+
+### 2. Run the 12-Point MVP Production Audit
+
+Before promoting a feature-complete MVP to Vercel production, run this 12-point pre-launch gate. It is specifically designed to catch the failures AI agents miss most often: leaked keys, runaway database read loops, and unstyled mobile states.
+
+| Architecture & Code | Security & Cost | Performance & UX |
+| :--- | :--- | :--- |
+| **1. Folder Structure:** Clean file separation | **5. App Security:** Protect keys & auth routes | **9. Speed:** Fast load & lean bundles |
+| **2. Logic Separation:** Keep API calls out of UI | **6. DB Costs:** Block infinite read loops | **10. UX States:** Loading, empty & mobile views |
+| **3. Type Safety:** Zero TypeScript errors | **7. Error Handling:** Friendly fallback screens | **11. SEO & Meta:** Titles, tags & Open Graph |
+| **4. Docs Sync:** Updated Markdown specs | **8. Q&A Audit:** Agent asks before editing | **12. Live Staging:** Test on Vercel previews |
+
+Here is what to verify in each bucket before hitting deploy:
+
+- **Architecture & Code (1–4):** Confirm no UI component imports a DB client directly, `tsc --noEmit` passes with zero errors, and `docs/architecture.md` reflects what actually shipped.
+- **Security & Cost (5–8):** Audit `.env` usage so private keys stay server-only, verify auth checks on every mutation route, inspect `useEffect` hooks and queries for infinite re-fetch loops that spike Supabase/Firebase bills, and confirm graceful error boundaries exist.
+- **Performance & UX (9–12):** Check bundle size and image optimization, test loading/empty/error states on a real mobile viewport, verify page titles, descriptions, and OG tags, and click through the live Vercel Preview URL before merging to production.
+
+---
+
+## The Takeaway
+
+AI does not replace engineering discipline—it rewards it. When you freeze an SRS before coding, build UI before wiring data, isolate context into `docs/` and skills, map dependencies with Graphify, and ship through granular checklists and audits, **structure turns a single builder into an engineering team.**

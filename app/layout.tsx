@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { MobileTopBar } from "@/components/MobileTopBar";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { MobileRouteSync } from "@/components/MobileRouteSync";
+import { site } from "@/content/site";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const syne = Syne({
@@ -27,26 +29,22 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Samundra Mahesh",
-    template: "%s · Samundra Mahesh",
+    default: site.name,
+    template: `%s · ${site.name}`,
   },
-  description:
-    "Website & app design, creative services, and founder of Drone Hospital Nepal.",
+  description: site.description,
   openGraph: {
-    title: "Samundra Mahesh",
-    description:
-      "Website & app design, creative services, and founder of Drone Hospital Nepal.",
-    images: [{ url: "/og/default.png", width: 1200, height: 630 }],
+    title: site.name,
+    description: site.description,
+    images: [{ url: site.ogImage, width: 1200, height: 630 }],
     type: "website",
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Samundra Mahesh",
+    title: site.name,
   },
   formatDetection: {
     telephone: false,
@@ -57,7 +55,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070b12",
+  interactiveWidget: "resizes-content",
+  themeColor: "#f7f5f0",
 };
 
 export default function RootLayout({

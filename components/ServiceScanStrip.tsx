@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HorizontalScrollRail } from "@/components/HorizontalScrollRail";
 import type { Service } from "@/content/services";
 
 type ServiceScanStripProps = {
@@ -24,10 +25,11 @@ export function ServiceScanStrip({
         .filter(Boolean)
         .join(" ")}
     >
-      <ul
+      <HorizontalScrollRail
+        enabled={snap}
         className={
           snap
-            ? "-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0"
+            ? "-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-0 md:overflow-visible md:border md:border-line md:px-0 md:pb-0"
             : "grid sm:grid-cols-2"
         }
       >
@@ -86,7 +88,7 @@ export function ServiceScanStrip({
             </li>
           );
         })}
-      </ul>
+      </HorizontalScrollRail>
     </nav>
   );
 }

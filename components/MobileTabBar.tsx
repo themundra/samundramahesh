@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isNestedMobileRoute } from "@/lib/mobile-routes";
+import { primaryNav } from "@/content/site";
 
-const TABS = [
-  { href: "/", label: "Home", icon: IconHome },
-  { href: "/portfolio", label: "Portfolio", icon: IconPortfolio },
-  { href: "/services", label: "Services", icon: IconServices },
-  { href: "/blog", label: "Blog", icon: IconBlog },
-  { href: "/contact", label: "Contact", icon: IconContact },
-] as const;
+const TAB_ICONS = {
+  "/": IconHome,
+  "/portfolio": IconPortfolio,
+  "/services": IconServices,
+  "/blog": IconBlog,
+  "/contact": IconContact,
+} as const;
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -158,9 +159,9 @@ export function MobileTabBar() {
       }}
     >
       <ul className="touch-chrome grid h-[var(--app-tab-h)] grid-cols-5">
-        {TABS.map((tab) => {
+        {primaryNav.map((tab) => {
           const active = isActive(pathname, tab.href);
-          const Icon = tab.icon;
+          const Icon = TAB_ICONS[tab.href];
           return (
             <li key={tab.href} className="min-w-0">
               <Link
